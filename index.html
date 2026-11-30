@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kai7850 · 机械工程与代码</title>
+<style>
+:root{
+  --bg:#f6f7f9;
+  --surface:#ffffff;
+  --ink:#1c2430;
+  --muted:#5d6b7a;
+  --line:#e2e6ec;
+  --accent:#2f5d8a;
+  --accent-soft:#eaf1f8;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1000px;margin:0 auto;padding:0 28px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.hero{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#ffffff 0%,#f6f7f9 100%)}
+.hero-inner{display:flex;align-items:center;gap:52px;padding:78px 0 70px}
+.hero-text{flex:1 1 520px}
+.eyebrow{font-size:13px;letter-spacing:.18em;color:var(--accent);margin:0 0 20px;font-weight:600}
+h1{font-size:38px;line-height:1.45;margin:0 0 22px;font-weight:650;letter-spacing:.01em}
+.lede{font-size:16px;color:var(--muted);margin:0 0 30px;max-width:570px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border:1px solid var(--accent);border-radius:4px;font-size:14px;font-weight:600;background:var(--accent);color:#fff}
+.btn:hover{background:#244b73;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--accent);margin-left:10px}
+.btn.ghost:hover{background:var(--accent-soft);text-decoration:none}
+.hero-art{flex:0 0 252px}
+
+section{padding:62px 0}
+.section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:30px}
+.section-head h2{font-size:22px;margin:0;font-weight:650}
+.section-head span{font-size:12px;color:var(--muted);font-family:var(--mono);letter-spacing:.06em}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:8px;
+  padding:26px 24px 24px;display:flex;flex-direction:column;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(28,36,48,.08);border-color:#cdd8e4}
+.card .num{font-family:var(--mono);font-size:12px;color:#94a3b2;letter-spacing:.1em;margin-bottom:14px}
+.card h3{font-size:18px;margin:0 0 12px;font-weight:650;line-height:1.5}
+.card p{margin:0 0 20px;font-size:14px;color:var(--muted);flex:1}
+.facts{border-top:1px dashed var(--line);padding-top:15px;margin-bottom:18px}
+.fact{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;margin-bottom:7px}
+.fact .k{color:var(--muted);white-space:nowrap}
+.fact .v{font-family:var(--mono);color:var(--ink);font-weight:600;text-align:right}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.tag{font-size:11.5px;padding:3px 9px;background:var(--accent-soft);color:var(--accent);border-radius:3px}
+.card a.more{font-size:13px;font-weight:600}
+
+.about{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about ul{padding-left:18px;margin:0;max-width:780px}
+.about li{margin-bottom:10px;color:var(--muted);font-size:14.5px}
+.about strong{color:var(--ink);font-weight:600}
+
+footer{padding:34px 0 46px;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:860px){
+  .hero-inner{flex-direction:column;align-items:flex-start;gap:30px;padding:52px 0}
+  .hero-art{flex:none;width:100%;max-width:230px;align-self:center}
+  .grid{grid-template-columns:1fr}
+  h1{font-size:30px}
+  .card p{flex:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <p class="eyebrow">机械工程师 · 广西南宁</p>
+      <h1>把工程里重复的手工活<br>写成能跑的代码</h1>
+      <p class="lede">日常做机械设计与图纸。查公差表、看振动趋势、照着尺寸表出图——这些每次都要重来一遍的活儿，我把它做成了可以直接运行、结果可复现的小工具。</p>
+      <a class="btn" href="https://github.com/kai7850">打开 GitHub 主页 <span aria-hidden="true">→</span></a>
+      <a class="btn ghost" href="#projects">看三个项目</a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 260 260" width="100%" height="auto" role="img">
+        <g fill="none" stroke="#a8bccf" stroke-width="1">
+          <line x1="130" y1="8" x2="130" y2="252" stroke-dasharray="9 4 2 4"/>
+          <line x1="8" y1="130" x2="252" y2="130" stroke-dasharray="9 4 2 4"/>
+          <circle cx="130" cy="130" r="110"/>
+          <circle cx="130" cy="130" r="38"/>
+          <circle cx="130" cy="130" r="78" stroke-dasharray="5 4"/>
+          <circle cx="130" cy="52" r="11"/>
+          <circle cx="197.5" cy="91" r="11"/>
+          <circle cx="197.5" cy="169" r="11"/>
+          <circle cx="130" cy="208" r="11"/>
+          <circle cx="62.5" cy="169" r="11"/>
+          <circle cx="62.5" cy="91" r="11"/>
+          <line x1="130" y1="20" x2="130" y2="42"/>
+          <line x1="240" y1="130" x2="218" y2="130"/>
+        </g>
+        <g fill="#7d94aa" font-size="10" font-family="sans-serif">
+          <text x="138" y="26">外圆</text>
+          <text x="196" y="124">分布圆</text>
+          <text x="138" y="128">中心孔</text>
+          <text x="16" y="248">法兰盘示意 · 六孔均布</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>三个小项目</h2>
+      <span>工程计算 / 状态监测 / 出图自动化</span>
+    </div>
+    <div class="grid">
+
+      <article class="card">
+        <div class="num">01 · 工程计算</div>
+        <h3>轴孔配合与公差校核</h3>
+        <p>把 GB/T 1800 的查表、换算和配合判定写成代码。输入基本尺寸和孔轴公差带，直接给出极限偏差与间隙/过盈，还能用 CSV 批量校核整张 BOM。</p>
+        <div class="facts">
+          <div class="fact"><span class="k">单元测试</span><span class="v">17 项通过</span></div>
+          <div class="fact"><span class="k">手册对照</span><span class="v">Ø40 H7/g6 → 0.009~0.050 mm</span></div>
+          <div class="fact"><span class="k">第三方依赖</span><span class="v">0</span></div>
+        </div>
+        <div class="tags"><span class="tag">GB/T 1800</span><span class="tag">Python</span><span class="tag">批量校核</span></div>
+        <a class="more" href="https://github.com/kai7850/shaft-fit-tolerance">查看仓库 →</a>
+      </article>
+
+      <article class="card">
+        <div class="num">02 · 设备状态监测</div>
+        <h3>轴承剩余寿命预测</h3>
+        <p>从振动信号提取 17 个时域、频域和包络域特征，用随机森林回归剩余寿命。按轴承整体留出验证，再用健康基线归一化压住个体本底差异。</p>
+        <div class="facts">
+          <div class="fact"><span class="k">验证方式</span><span class="v">留一轴承 · 8 折</span></div>
+          <div class="fact"><span class="k">R² 提升</span><span class="v">0.65 → 0.68 → 0.73</span></div>
+          <div class="fact"><span class="k">数据来源</span><span class="v">固定种子仿真</span></div>
+        </div>
+        <div class="tags"><span class="tag">振动特征</span><span class="tag">随机森林</span><span class="tag">PHM</span></div>
+        <a class="more" href="https://github.com/kai7850/bearing-rul-prediction">查看仓库 →</a>
+      </article>
+
+      <article class="card">
+        <div class="num">03 · CAD 自动化</div>
+        <h3>参数化工程图生成</h3>
+        <p>一句中文描述或一份 JSON 尺寸表，生成 DXF 工程图和 PNG 预览。大模型只负责语义解析，几何由确定性代码生成，预览与出图完全一致。</p>
+        <div class="facts">
+          <div class="fact"><span class="k">输出格式</span><span class="v">DXF + PNG</span></div>
+          <div class="fact"><span class="k">支持零件</span><span class="v">法兰盘 / 安装板 / 阶梯轴</span></div>
+          <div class="fact"><span class="k">DXF 读回</span><span class="v">6 份 · 0 错误</span></div>
+        </div>
+        <div class="tags"><span class="tag">ezdxf</span><span class="tag">参数校验</span><span class="tag">离线可用</span></div>
+        <a class="more" href="https://github.com/kai7850/cad-drawing-copilot">查看仓库 →</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="wrap">
+    <div class="section-head"><h2>关于这些项目</h2></div>
+    <ul>
+      <li>都是<strong>个人项目</strong>，不是公司量产成果；代码、文档、测试和实际跑通的结果都在仓库里，可以直接 clone 运行。</li>
+      <li>用到仿真数据的地方（轴承项目）已在 README 里明确标注，<strong>不冒充实测数据</strong>。</li>
+      <li>适用范围和局限写在各仓库 README 里，能做什么、不能做什么说清楚。</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>kai7850 · 机械工程师 · 广西南宁</span>
+    <span><a href="https://github.com/kai7850">GitHub 主页</a> · <a href="#projects">返回项目</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
