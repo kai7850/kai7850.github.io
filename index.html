@@ -42,9 +42,10 @@ h1{font-size:38px;line-height:1.45;margin:0 0 22px;font-weight:650;letter-spacin
 .hero-art{flex:0 0 252px}
 
 section{padding:62px 0}
-.section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:30px}
+.section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:12px;flex-wrap:wrap}
 .section-head h2{font-size:22px;margin:0;font-weight:650}
 .section-head span{font-size:12px;color:var(--muted);font-family:var(--mono);letter-spacing:.06em}
+.section-note{font-size:13.5px;color:var(--muted);margin:0 0 30px}
 
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .card{
@@ -88,9 +89,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <div class="hero-text">
       <p class="eyebrow">机械工程师 · 广西南宁</p>
       <h1>把工程里重复的手工活<br>写成能跑的代码</h1>
-      <p class="lede">日常做机械设计与图纸。查公差表、看振动趋势、照着尺寸表出图——这些每次都要重来一遍的活儿，我把它做成了可以直接运行、结果可复现的小工具。</p>
+      <p class="lede">日常做机械设计与图纸。查公差表、看振动趋势、照着尺寸表出图、排刀路、判缺陷、算管网流量——这些每次都要重来一遍的活儿，我把它做成了可以直接运行、结果可复现的小工具。</p>
       <a class="btn" href="https://github.com/kai7850">打开 GitHub 主页 <span aria-hidden="true">→</span></a>
-      <a class="btn ghost" href="#projects">看三个项目</a>
+      <a class="btn ghost" href="#projects">看六个项目</a>
     </div>
     <div class="hero-art" aria-hidden="true">
       <svg viewBox="0 0 260 260" width="100%" height="auto" role="img">
@@ -123,9 +124,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section id="projects">
   <div class="wrap">
     <div class="section-head">
-      <h2>三个小项目</h2>
-      <span>工程计算 / 状态监测 / 出图自动化</span>
+      <h2>六个小项目</h2>
+      <span>工程计算 / 状态监测 / 出图自动化 / 工艺优化 / 机器视觉 / 液压系统</span>
     </div>
+    <p class="section-note">每个仓库都有中文 README、单元测试、可运行示例和实际跑出来的结果；下面卡片里的数字都来自仓库里的实跑产物。</p>
     <div class="grid">
 
       <article class="card">
@@ -167,6 +169,45 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <a class="more" href="https://github.com/kai7850/cad-drawing-copilot">查看仓库 →</a>
       </article>
 
+      <article class="card">
+        <div class="num">04 · 工艺优化</div>
+        <h3>CNC 刀路空行程优化</h3>
+        <p>把「依次加工一批孔位」抽象成带换刀点的旅行商问题，对比最近邻、2-opt、遗传算法、模拟退火四种方法，并做多次运行的稳定性实验。</p>
+        <div class="facts">
+          <div class="fact"><span class="k">单元测试</span><span class="v">18 项通过</span></div>
+          <div class="fact"><span class="k">2-opt 降幅</span><span class="v">8% ~ 10%</span></div>
+          <div class="fact"><span class="k">结论</span><span class="v">毫秒级优于元启发式</span></div>
+        </div>
+        <div class="tags"><span class="tag">TSP</span><span class="tag">2-opt</span><span class="tag">numpy</span></div>
+        <a class="more" href="https://github.com/kai7850/cnc-toolpath-optimizer">查看仓库 →</a>
+      </article>
+
+      <article class="card">
+        <div class="num">05 · 机器视觉</div>
+        <h3>工业表面缺陷检测</h3>
+        <p>纯 numpy 手写高斯模糊、形态学与连通域，用大尺度背景估计抑制光照不均，找出暗斑、亮斑和划痕，并与全局阈值基线逐档对比。</p>
+        <div class="facts">
+          <div class="fact"><span class="k">单元测试</span><span class="v">25 项通过</span></div>
+          <div class="fact"><span class="k">低噪 F1</span><span class="v">1.00（零误报）</span></div>
+          <div class="fact"><span class="k">基线对照</span><span class="v">扫 7 个阈值仍落败</span></div>
+        </div>
+        <div class="tags"><span class="tag">numpy</span><span class="tag">形态学</span><span class="tag">连通域</span></div>
+        <a class="more" href="https://github.com/kai7850/machine-vision-inspection">查看仓库 →</a>
+      </article>
+
+      <article class="card">
+        <div class="num">06 · 液压系统</div>
+        <h3>液压管网稳态求解</h3>
+        <p>节点压力法 + Newton-Raphson 求管网压力与流量，同时实现平方阻力与线性阻力两种模型，用串联、并联解析解和环网守恒做验证。</p>
+        <div class="facts">
+          <div class="fact"><span class="k">单元测试</span><span class="v">19 项通过</span></div>
+          <div class="fact"><span class="k">守恒残差</span><span class="v">&lt; 1e-15</span></div>
+          <div class="fact"><span class="k">模型差异</span><span class="v">流量差 13.5 倍</span></div>
+        </div>
+        <div class="tags"><span class="tag">Newton-Raphson</span><span class="tag">平方阻力</span><span class="tag">管网</span></div>
+        <a class="more" href="https://github.com/kai7850/hydraulic-sim-engine">查看仓库 →</a>
+      </article>
+
     </div>
   </div>
 </section>
@@ -176,7 +217,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <div class="section-head"><h2>关于这些项目</h2></div>
     <ul>
       <li>都是<strong>个人项目</strong>，不是公司量产成果；代码、文档、测试和实际跑通的结果都在仓库里，可以直接 clone 运行。</li>
-      <li>用到仿真数据的地方（轴承项目）已在 README 里明确标注，<strong>不冒充实测数据</strong>。</li>
+      <li>用到仿真数据的地方（轴承寿命、振动与缺陷图像、管网算例）已在 README 里明确标注，<strong>不冒充实测数据</strong>。</li>
+      <li>后三个项目是早期练习的重写版：补上了真实算法、单元测试、可复现实验和中文文档，重复的副本与空壳仓库已清理。</li>
       <li>适用范围和局限写在各仓库 README 里，能做什么、不能做什么说清楚。</li>
     </ul>
   </div>
